@@ -62,11 +62,7 @@ function App() {
   function handleContact(event) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    const email = import.meta.env.VITE_CONTACT_EMAIL;
-    if (!email) {
-      setFormMessage('To activate this form, add your email as VITE_CONTACT_EMAIL in the frontend environment settings.');
-      return;
-    }
+    const email = import.meta.env.VITE_CONTACT_EMAIL || 'rathodsmita330@gmail.com';
     const subject = encodeURIComponent(data.get('subject'));
     const body = encodeURIComponent('Name: ' + data.get('name') + '\nEmail: ' + data.get('email') + '\n\n' + data.get('message'));
     window.location.href = 'mailto:' + email + '?subject=' + subject + '&body=' + body;
