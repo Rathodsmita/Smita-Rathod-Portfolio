@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Github, Linkedin, Mail, MapPin,
   Menu, X, Code2, Database, Layers3, BriefcaseBusiness, GraduationCap,
@@ -33,6 +34,25 @@ function ProjectVisual({ type }) {
 }
 
 function App() {
+  const reduceMotion = useReducedMotion();
+  useEffect(() => {
+    const nodes = document.querySelectorAll('.reveal');
+    if (reduceMotion) {
+      nodes.forEach(node => node.classList.add('is-visible'));
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -35px 0px' });
+    nodes.forEach(node => observer.observe(node));
+    return () => observer.disconnect();
+  }, [reduceMotion]);
+
   const [menuOpen, setMenuOpen] = useState(false);
   const [formMessage, setFormMessage] = useState('');
   const closeMenu = () => setMenuOpen(false);
@@ -63,7 +83,7 @@ function App() {
 
     <main>
       <section className="hero page-grid" id="home">
-        <div className="hero-copy">
+        <motion.div className="hero-copy" initial={reduceMotion ? false : { opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}>
           <div className="availability"><span/> OPEN TO JAVA DEVELOPER OPPORTUNITIES</div>
           <p className="hero-kicker">JAVA FULL STACK DEVELOPER <span>·</span> PUNE, INDIA</p>
           <h1>Building useful<br/><em>digital</em> experiences.</h1>
@@ -73,57 +93,62 @@ function App() {
             <a className="text-link" href="#contact">Get in touch <ArrowRight size={16}/></a>
           </div>
           <div className="hero-bottomline"><span><MapPin size={14}/> Pune, Maharashtra</span><span className="line-grow"/><span>BE · Computer Science</span></div>
-        </div>
-        <div className="hero-art">
+        </motion.div>
+        <motion.div className="hero-art" initial={reduceMotion ? false : { opacity: 0, scale: 0.94, y: 18 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}>
           <div className="hero-art-top"><span>SELECTED DISCIPLINES</span><span>2026 — PRESENT</span></div>
           <div className="monogram-wrap"><div className="monogram">S<span>R</span></div><div className="monogram-ring ring-a"/><div className="monogram-ring ring-b"/><div className="orbit-label label-java">JAVA / SPRING</div><div className="orbit-label label-data">DATA / APIs</div><div className="orbit-label label-web">WEB / UI</div></div>
           <div className="hero-art-bottom"><span>CURIOUS BY NATURE.</span><span>BUILT WITH INTENTION.</span></div>
           <div className="art-note"><Sparkles size={14}/> Always learning. Always building.</div>
-        </div>
+        </motion.div>
         <a className="scroll-note" href="#about"><ArrowDown size={14}/> SCROLL TO DISCOVER</a>
       </section>
 
       <section className="intro-section page-grid" id="about">
         <div className="section-rail"><span>01</span><span>ABOUT</span></div>
-        <div className="intro-content"><p className="eyebrow">A LITTLE ABOUT ME</p><h2>Good software starts with <em>clear thinking.</em></h2></div>
-        <div className="intro-copy"><p>I’m a Computer Science and Engineering graduate with a strong interest in backend development. I enjoy understanding how applications work behind the scenes — from designing REST APIs to connecting data and building features that solve practical problems.</p><p>I’ve completed a six-month Software Developer Internship at Mokszen Technology and have built projects across CRM, hospital administration and e-commerce domains.</p><div className="fact-row"><div><strong>6 months</strong><span>Internship completed</span></div><div><strong>7.75</strong><span>B.E. CGPA</span></div><div><strong>Java</strong><span>Core focus</span></div></div></div>
+        <div className="intro-content reveal"><p className="eyebrow">A LITTLE ABOUT ME</p><h2>Good software starts with <em>clear thinking.</em></h2></div>
+        <div className="intro-copy reveal"><p>I’m a Computer Science and Engineering graduate with a strong interest in backend development. I enjoy understanding how applications work behind the scenes — from designing REST APIs to connecting data and building features that solve practical problems.</p><p>I’ve completed a six-month Software Developer Internship at Mokszen Technology and have built projects across CRM, hospital administration and e-commerce domains.</p><div className="fact-row"><div><strong>6 months</strong><span>Internship completed</span></div><div><strong>7.75</strong><span>B.E. CGPA</span></div><div><strong>Java</strong><span>Core focus</span></div></div></div>
       </section>
 
       <section className="skills-section" id="skills"><div className="page-grid section-inner">
         <div className="section-rail"><span>02</span><span>TOOLKIT</span></div>
-        <div className="section-main"><div className="section-heading"><div><p className="eyebrow">TECHNICAL SKILLS</p><h2>Tools of the <em>trade.</em></h2></div><p className="section-aside">The technologies I use to design, build and improve software.</p></div>
-          <div className="skill-grid">{skills.map(({title,icon:Icon,items})=><article className="skill-card" key={title}><div className="skill-card-head"><Icon size={19}/><span>0{skills.findIndex(s=>s.title===title)+1}</span></div><h3>{title}</h3><div className="skill-list">{items.map(item=><span key={item}>{item}</span>)}</div></article>)}</div>
+        <div className="section-main"><div className="section-heading"><div><p className="eyebrow">TECHNICAL SKILLS</p><h2>Tools of the <em>trade.</em></h2></div><p className="section-aside">The technologies I work with across backend development, databases, APIs and frontend integration.</p></div>
+          <div className="skill-grid">{skills.map(({title,icon:Icon,items})=><motion.article className="skill-card reveal" key={title} whileHover={reduceMotion ? undefined : { y: -7, scale: 1.015 }} transition={{ type: "spring", stiffness: 280, damping: 22 }}><div className="skill-card-head"><Icon size={19}/><span>0{skills.findIndex(s=>s.title===title)+1}</span></div><h3>{title}</h3><div className="skill-list">{items.map(item=><span key={item}>{item}</span>)}</div></motion.article>)}</div>
         </div>
       </div></section>
 
       <section className="projects-section page-grid" id="projects">
         <div className="section-rail"><span>03</span><span>SELECTED WORK</span></div>
         <div className="section-main"><div className="section-heading"><div><p className="eyebrow">PROJECTS</p><h2>Learning by <em>building.</em></h2></div><p className="section-aside">A selection of applications that reflect my hands-on development experience.</p></div>
-          <div className="project-grid">{projects.map(project=><article className="project-card" key={project.number}>
+          <div className="project-grid">{projects.map(project=><motion.article className="project-card reveal" key={project.number} whileHover={reduceMotion ? undefined : { y: -5 }} transition={{ type: "spring", stiffness: 260, damping: 24 }}>
             <ProjectVisual type={project.visual}/>
             <div className="project-meta"><span>{project.category}</span><span>{project.number}</span></div>
             <h3>{project.name}</h3><p className="project-description">{project.description}</p>
             <div className="project-stack">{project.stack.map(tech=><span key={tech}>{tech}</span>)}</div>
             <div className="project-actions">{project.repo ? <a href={project.repo} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={14}/></a> : <span className="link-pending">Repository link pending</span>}{project.demo ? <a href={project.demo} target="_blank" rel="noreferrer">Live demo <ExternalLink size={13}/></a> : <span className="link-pending">Demo link pending</span>}</div>
-          </article>)}</div>
+          </motion.article>)}</div>
         </div>
       </section>
 
       <section className="experience-section" id="experience"><div className="page-grid section-inner">
         <div className="section-rail"><span>04</span><span>EXPERIENCE</span></div>
-        <div className="section-main"><p className="eyebrow">PROFESSIONAL EXPERIENCE</p><div className="experience-row"><div className="experience-icon"><BriefcaseBusiness size={22}/></div><div className="experience-details"><h3>Software Developer Intern</h3><p className="experience-company">Mokszen Technology <span>·</span> Pune, India</p><p>Completed a six-month internship in a software development environment, gaining practical exposure to development workflows and application-based project work.</p></div><span className="experience-duration">6 MONTHS · COMPLETED</span></div></div>
+        <div className="section-main"><p className="eyebrow">PROFESSIONAL EXPERIENCE</p><div className="experience-row reveal"><div className="experience-icon"><BriefcaseBusiness size={22}/></div><div className="experience-details"><h3>Software Developer Intern</h3><p className="experience-company">Mokszen Technology <span>·</span> Pune, India</p><p>Completed a six-month internship in a software development environment, gaining practical exposure to development workflows and application-based project work.</p></div><span className="experience-duration">6 MONTHS · COMPLETED</span></div></div>
       </div></section>
 
       <section className="education-section page-grid" id="education">
         <div className="section-rail"><span>05</span><span>EDUCATION</span></div>
-        <div className="section-main"><p className="eyebrow">ACADEMIC BACKGROUND</p><div className="education-card"><div className="education-icon"><GraduationCap size={25}/></div><div><h3>Bachelor of Engineering</h3><p>Computer Science and Engineering</p><span>Sant Gadge Baba Amravati University</span></div><div className="education-score"><strong>7.75</strong><span>CGPA</span></div></div></div>
+        <div className="section-main"><p className="eyebrow">ACADEMIC BACKGROUND</p><div className="education-list">
+            <div className="education-card reveal"><div className="education-icon"><GraduationCap size={25}/></div><div><h3>Bachelor of Engineering</h3><p>Computer Science and Engineering</p><span>Prof. Ram Meghe Institute of Technology and Research · SGBAU · 2022–2025</span></div><div className="education-score"><strong>7.75</strong><span>CGPA</span></div></div>
+            <div className="education-card reveal"><div className="education-icon"><GraduationCap size={25}/></div><div><h3>Diploma in Information Technology</h3><p>Government Polytechnic, Amravati · 2019–2022</p><span>Percentage: 82.16%</span></div><div className="education-score"><strong>82.16</strong><span>PERCENT</span></div></div>
+          </div>
+          <div className="certifications reveal"><p className="eyebrow">CERTIFICATIONS</p><div><span>Programming Using Java <small>· Infosys Springboard</small></span><span>Java Development Training <small>· VibrantMinds Technologies</small></span></div></div>
+        </div>
       </section>
 
       <section className="contact-section" id="contact"><div className="contact-inner page-grid">
         <div className="section-rail"><span>06</span><span>CONTACT</span></div>
-        <div className="contact-main"><p className="eyebrow">HAVE AN OPPORTUNITY?</p><h2>Let's make<br/><em>good things happen.</em></h2><p className="contact-intro">I'm open to Java Developer and Software Engineer opportunities. If you think I could be a fit for your team, I'd be happy to connect.</p>
+        <div className="contact-main reveal"><p className="eyebrow">HAVE AN OPPORTUNITY?</p><h2>Let's make<br/><em>good things happen.</em></h2><p className="contact-intro">I'm open to Java Backend Developer and Software Engineer opportunities in Pune and beyond. If you think I could be a fit for your team, I'd be happy to connect.</p>
           <div className="contact-layout"><form className="contact-form" onSubmit={handleContact}><div className="form-row"><label>Your name<input name="name" required placeholder="Name"/></label><label>Your email<input name="email" type="email" required placeholder="you@example.com"/></label></div><label>Subject<input name="subject" required placeholder="What would you like to discuss?"/></label><label>Message<textarea name="message" rows="4" required placeholder="Write your message..."/></label><button className="button button-dark" type="submit">Prepare message <ArrowUpRight size={16}/></button>{formMessage && <p className="form-message" role="status">{formMessage}</p>}</form>
-          <aside className="contact-aside"><a href="https://github.com/Rathodsmita" target="_blank" rel="noreferrer"><Github size={18}/> GitHub <ArrowUpRight size={14}/></a><div className="contact-placeholder"><Linkedin size={18}/> LinkedIn URL to be added</div><div className="contact-placeholder"><Mail size={18}/> Email address to be added</div><p><MapPin size={15}/> Pune, Maharashtra, India</p></aside></div>
+          <aside className="contact-aside"><a href="https://github.com/Rathodsmita" target="_blank" rel="noreferrer"><Github size={18}/> GitHub <ArrowUpRight size={14}/></a><a href="https://www.linkedin.com/in/smita-rathod/" target="_blank" rel="noreferrer"><Linkedin size={18}/> LinkedIn <ArrowUpRight size={14}/></a><a href="mailto:rathodsmita330@gmail.com"><Mail size={18}/> rathodsmita330@gmail.com <ArrowUpRight size={14}/></a><a href="tel:+918265081423"><span className="phone-mark">↗</span> +91 82650 81423</a><p><MapPin size={15}/> Pune, Maharashtra, India</p></aside></div>
         </div>
       </div></section>
     </main>
