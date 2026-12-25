@@ -75,7 +75,7 @@ function App() {
 
   return <div className="portfolio">
     <header className="site-header">
-      <a className="wordmark" href="#home" onClick={closeMenu}>smita<span>.</span></a>
+      <a className="wordmark" href="#home" onClick={closeMenu}>Smita Rathod<span>.</span></a>
       <button className="mobile-toggle" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button>
       <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
         {navItems.map(item => <a key={item} href={'#' + item.toLowerCase()} onClick={closeMenu}>{item}</a>)}
@@ -101,7 +101,7 @@ function App() {
           <div className="profile-stage">
             <div className="profile-orbit orbit-one"/><div className="profile-orbit orbit-two"/>
             <div className="profile-card">
-              <div className="profile-card-top"><span className="profile-dot"/><span>smita@developer:~</span><span className="profile-live">AVAILABLE</span></div>
+              <div className="profile-card-top"><span className="profile-dot"/><span>smita.rathod@developer:~</span><span className="profile-live">AVAILABLE</span></div>
               <div className="profile-code"><p><i>01</i> <b>const</b> developer = {'{'}</p><p><i>02</i> &nbsp; name: <em>'Smita Rathod'</em>,</p><p><i>03</i> &nbsp; role: <em>'Java Developer'</em>,</p><p><i>04</i> &nbsp; stack: [</p><p><i>05</i> &nbsp;&nbsp; <em>'Java'</em>, <em>'Spring Boot'</em>,</p><p><i>06</i> &nbsp;&nbsp; <em>'MySQL'</em>, <em>'React'</em></p><p><i>07</i> &nbsp; ],</p><p><i>08</i> &nbsp; mindset: <em>'Always learning'</em></p><p><i>09</i> {'}'};</p></div>
               <div className="profile-card-foot"><span><b/> Building with purpose</span><span>INDIA / IN</span></div>
             </div>
@@ -163,7 +163,7 @@ function App() {
         </div>
       </div></section>
     </main>
-    <footer className="site-footer"><a className="wordmark" href="#home">smita<span>.</span></a><span>Designed & developed with care.</span><a href="#home">BACK TO TOP ↑</a></footer>
+    <footer className="site-footer"><a className="wordmark" href="#home">Smita Rathod<span>.</span></a><span>Designed & developed with care.</span><a href="#home">BACK TO TOP ↑</a></footer>
   </div>;
 }
 export default App;
