@@ -42,3 +42,71 @@
 @keyframes orbit-b{from{transform:rotate(38deg)}to{transform:rotate(-322deg)}}
 @keyframes label-float{0%,100%{translate:0 0}50%{translate:0 -7px}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero-kicker,.hero h1,.hero-description,.hero-buttons,.hero-art:before,.monogram-ring,.orbit-label{animation:none!important}.visual-window{transition:none}}
+
+
+/* Portfolio refresh — stronger hierarchy, richer project surfaces, tighter rhythm */
+.hero{min-height:620px;padding-top:34px;padding-bottom:78px;gap:24px}
+.hero-copy{padding:22px 0}
+.hero-kicker{margin-top:42px}
+.hero h1{max-width:660px}
+.hero-description{max-width:520px}
+.hero-art{height:440px;padding-left:12px}
+.hero-art:before{inset:34px 0 36px 18px;border-radius:8px;background:linear-gradient(145deg,#e9e1d8,#ded5ca)}
+.profile-stage{position:absolute;inset:54px 0 42px;display:grid;place-items:center}
+.profile-card{position:relative;z-index:2;width:min(390px,88%);padding:0;background:#262a2c;color:#e9e5dc;border:1px solid #55595a;box-shadow:0 28px 65px #28231e35;transform:rotate(-2deg);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.hero-art:hover .profile-card{transform:rotate(0) translateY(-5px);box-shadow:0 34px 75px #28231e40}
+.profile-card-top,.profile-card-foot{display:flex;align-items:center;gap:9px;padding:13px 16px;font:9px var(--mono);letter-spacing:.5px;color:#b7b8b2}
+.profile-card-top{border-bottom:1px solid #414648}
+.profile-dot,.profile-card-foot b{width:7px;height:7px;border-radius:50%;background:#9ab28c;box-shadow:0 0 0 4px #9ab28c20}
+.profile-live{margin-left:auto;color:#b9c9a7;font-size:8px}
+.profile-code{padding:20px 18px 18px;font:11px/1.95 var(--mono);color:#d6d3cb}
+.profile-code p{margin:0;white-space:pre}
+.profile-code i{display:inline-block;width:20px;color:#747e7c;font-style:normal}
+.profile-code b{color:#d6a09a;font-weight:500}
+.profile-code em{font-style:normal;color:#b8c995}
+.profile-card-foot{justify-content:space-between;border-top:1px solid #414648;font-size:8px}
+.profile-card-foot span:first-child{display:flex;align-items:center;gap:8px}
+.profile-card-foot b{width:6px;height:6px}
+.profile-card-foot span:last-child{color:#858d88}
+.profile-orbit{position:absolute;border:1px solid #c0aaa0;border-radius:50%;transform:rotate(-25deg)}
+.orbit-one{width:410px;height:250px}
+.orbit-two{width:355px;height:300px;transform:rotate(42deg);border-color:#c8bfb3}
+.floating-chip{position:absolute;z-index:3;display:flex;align-items:center;gap:8px;padding:11px 13px;background:#f7f3ed;border:1px solid #d8cec2;box-shadow:0 10px 25px #46382a12;color:#5b554e;font:9px var(--mono);letter-spacing:.5px}
+.chip-java{top:14%;right:-1%}.chip-api{bottom:15%;left:-1%}
+.hero-art-bottom{z-index:2}
+.intro-section,.projects-section,.education-section{padding-top:82px;padding-bottom:86px}
+.section-inner{padding-top:82px;padding-bottom:82px}
+.contact-inner{padding-top:82px;padding-bottom:90px}
+.intro-content h2,.section-heading h2{max-width:720px}
+.intro-copy{gap:28px;line-height:2}
+.fact-row{margin-top:16px}
+.skill-grid{gap:16px}
+.skill-card{min-height:245px;padding:27px 25px;background:linear-gradient(145deg,#fbf9f5,#f1ece4);box-shadow:0 8px 24px #453a2a08}
+.skill-card h3{font-size:20px}
+.skill-list span{background:#fffaf4;border-color:#e5ddd3;border-radius:2px}
+.project-grid{gap:44px 22px}
+.project-card{padding:0 0 18px;border-bottom:1px solid var(--line)}
+.project-visual{height:255px;border-radius:4px;background:linear-gradient(135deg,#e8e0d6,#ddd3c8)}
+.project-meta{margin-top:22px}
+.project-card h3{font-size:25px;letter-spacing:-.35px}
+.project-description{font-size:12.5px;line-height:1.9}
+.project-stack span{background:#f7f3ed;border-radius:2px}
+.project-actions{margin-top:20px}
+.experience-row{padding-top:30px;gap:24px}
+.experience-details>p,.experience-details li{font-size:12.5px;line-height:1.9;color:#716b63}
+.experience-details ul{padding-left:18px;margin:12px 0 16px}
+.experience-details li{padding:2px 0}
+.experience-duration{line-height:1.9;white-space:nowrap}
+.education-card{padding:26px 0 4px}
+.education-list .education-card+.education-card{margin-top:14px;padding-top:24px}
+.certifications{margin-top:34px}
+.contact-main h2{max-width:760px}
+.site-footer{border-top:1px solid var(--line)}
+@media(max-width:900px){
+ .hero{gap:8px}.hero-art{height:390px}.profile-card{width:92%}.profile-code{font-size:9px}.orbit-one{width:330px}.orbit-two{width:300px}
+}
+@media(max-width:650px){
+ .hero{padding-top:30px}.hero-art{height:355px;margin-top:22px}.profile-card{width:min(360px,90%)}.profile-code{font-size:9px;line-height:1.85;padding:14px}.profile-card-top,.profile-card-foot{padding:10px 12px}.orbit-one{width:290px;height:205px}.orbit-two{width:260px;height:250px}.floating-chip{font-size:8px;padding:9px}.chip-java{right:0}.chip-api{left:0}
+ .intro-section,.projects-section,.education-section,.section-inner,.contact-inner{padding-top:62px;padding-bottom:65px}
+ .project-visual{height:225px}.project-grid{gap:34px}
+}
