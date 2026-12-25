@@ -1,121 +1,133 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { FiArrowUpRight, FiArrowDown, FiMenu, FiX, FiMapPin, FiMail, FiExternalLink, FiDownload } from 'react-icons/fi';
-import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
-import { SiJava, SiSpringboot, SiHibernate, SiMysql, SiJavascript, SiReact, SiHtml5, SiCss3, SiGit, SiMaven, SiPostman } from 'react-icons/si';
+import {
+  ArrowDown, ArrowRight, ArrowUpRight, Github, Linkedin, Mail, MapPin,
+  Menu, X, Code2, Database, Layers3, BriefcaseBusiness, GraduationCap,
+  Download, ExternalLink, Sparkles
+} from 'lucide-react';
 
 const skills = [
-  { title: 'Backend', items: [['Java', SiJava], ['Spring Boot', SiSpringboot], ['Hibernate', SiHibernate], ['JDBC', null], ['REST APIs', null], ['OOP & Collections', null]] },
-  { title: 'Database', items: [['MySQL', SiMysql], ['SQL', null]] },
-  { title: 'Frontend', items: [['JavaScript', SiJavascript], ['React.js', SiReact], ['HTML5', SiHtml5], ['CSS3', SiCss3]] },
-  { title: 'Tools', items: [['Git', SiGit], ['GitHub', FaGithub], ['Maven', SiMaven], ['Postman', SiPostman]] }
+  { title: 'Backend', icon: Code2, items: ['Core Java', 'OOP', 'Collections', 'Exception Handling', 'Spring Boot', 'Hibernate', 'JDBC', 'REST APIs'] },
+  { title: 'Database', icon: Database, items: ['MySQL', 'SQL', 'MongoDB · Basic'] },
+  { title: 'Frontend & Tools', icon: Layers3, items: ['JavaScript', 'HTML5', 'CSS3', 'React.js', 'Git', 'GitHub', 'Maven', 'Postman'] }
 ];
 
 const projects = [
-  { no: '01', name: 'CS-CRM', kind: 'FULL STACK APPLICATION', desc: 'A customer relationship management application for managing customer records and interaction history, with authentication and role-based access.', stack: 'Java · Spring Boot · Hibernate · MySQL · React', tone: 'crm', repo: null, demo: null, label: 'Repository link to be added' },
-  { no: '02', name: 'Hospital Administration System', kind: 'HOSPITAL MANAGEMENT', desc: 'A hospital management application covering patient records, appointments, billing, staff management and reports.', stack: 'Java · Spring Boot · JSP · Servlets · Hibernate · MySQL', tone: 'hospital', repo: 'https://github.com/Rathodsmita/MedCore-HospitalProject', demo: null },
-  { no: '03', name: 'ShopKart', kind: 'E-COMMERCE WEBSITE', desc: 'A responsive e-commerce website with product browsing and shopping functionality.', stack: 'HTML · CSS · JavaScript', tone: 'shop', repo: 'https://github.com/Rathodsmita/ShopKart-EcommerceWebsite', demo: 'https://rathodsmita.github.io/ShopKart-EcommerceWebsite/' },
-  { no: '04', name: 'Food Menu & Cart', kind: 'FOOD ORDERING APPLICATION', desc: 'A food ordering application featuring menu display, category browsing and cart management.', stack: 'Java · Spring Boot · React · MySQL', tone: 'food', repo: 'https://github.com/Rathodsmita/Food-Menu-Cart-Management', demo: null }
+  { name: 'CS-CRM', category: 'FULL-STACK APPLICATION', number: '01', description: 'A customer relationship management application for managing customer records, interaction history, authentication and role-based access.', stack: ['Java', 'Spring Boot', 'Hibernate', 'MySQL', 'React.js'], repo: '', demo: '', visual: 'crm' },
+  { name: 'Hospital Administration System', category: 'MANAGEMENT SYSTEM', number: '02', description: 'A hospital management application covering patient records, appointments, billing, staff management and reports.', stack: ['Java', 'Spring Boot', 'JSP', 'Servlets', 'Hibernate', 'MySQL'], repo: '', demo: '', visual: 'hospital' },
+  { name: 'ShopKart E-commerce', category: 'WEB APPLICATION', number: '03', description: 'A responsive e-commerce website with product browsing and a streamlined shopping experience.', stack: ['HTML', 'CSS', 'JavaScript'], repo: 'https://github.com/Rathodsmita/ShopKart-EcommerceWebsite', demo: 'https://rathodsmita.github.io/ShopKart-EcommerceWebsite/', visual: 'shop' },
+  { name: 'Food Menu & Cart Management', category: 'FULL-STACK APPLICATION', number: '04', description: 'A food ordering application with menu display, category browsing and cart management.', stack: ['Java', 'Spring Boot', 'React.js', 'MySQL'], repo: 'https://github.com/Rathodsmita/Food-Menu-Cart-Management', demo: '', visual: 'food' }
 ];
 
-const reveal = { hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: .55, ease: 'easeOut' } } };
+const navItems = ['About', 'Skills', 'Projects', 'Experience', 'Education', 'Contact'];
+
+function ProjectVisual({ type }) {
+  return <div className={'project-visual visual-' + type} aria-hidden="true">
+    <div className="visual-window"><div className="visual-bar"><i/><i/><i/><span>PROJECT PREVIEW</span></div>
+      {type === 'crm' && <div className="crm-preview"><aside/><div><b/><b/><div className="mini-grid"><i/><i/><i/></div><div className="mini-table"><i/><i/><i/><i/></div></div></div>}
+      {type === 'hospital' && <div className="hospital-preview"><div className="hospital-side"/><div className="hospital-main"><b/><div className="hospital-stats"><i/><i/><i/></div><div className="hospital-line"/><div className="hospital-line short"/></div></div>}
+      {type === 'shop' && <div className="shop-preview"><div className="shop-head"/><div className="shop-products"><i/><i/><i/></div><div className="shop-caption"/></div>}
+      {type === 'food' && <div className="food-preview"><div className="food-head"/><div className="food-cards"><i/><i/><i/></div><div className="food-cart"/></div>}
+    </div>
+    <span className="visual-index">{type.toUpperCase()} / UI CONCEPT</span>
+  </div>;
+}
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [formMessage, setFormMessage] = useState('');
   const closeMenu = () => setMenuOpen(false);
-  const nav = ['About', 'Skills', 'Projects', 'Experience', 'Education', 'Contact'];
-  return (
-    <div className="portfolio">
-      <header className="header">
-        <a className="wordmark" href="#home" aria-label="Smita Rathod home">smita<span>.</span></a>
-        <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">{menuOpen ? <FiX /> : <FiMenu />}</button>
-        <nav className={menuOpen ? 'navigation is-open' : 'navigation'}>
-          {nav.map(item => <a key={item} href={'#' + item.toLowerCase()} onClick={closeMenu}>{item}</a>)}
-          <a className="nav-contact" href="#contact" onClick={closeMenu}>Let's talk <FiArrowUpRight /></a>
-        </nav>
-      </header>
 
-      <main>
-        <section className="hero wrap" id="home">
-          <div className="hero-main">
-            <motion.div initial="hidden" animate="show" variants={reveal}>
-              <p className="kicker"><span className="availability-dot" /> OPEN TO JAVA DEVELOPER OPPORTUNITIES</p>
-              <p className="hero-intro">Hello, I'm</p>
-              <h1>Smita<br /><span>Rathod.</span></h1>
-              <div className="hero-role">Java Full Stack Developer <i>—</i> Pune, India</div>
-              <p className="hero-description">I enjoy building practical software with Java, Spring Boot and modern web technologies. I’m interested in creating reliable backend systems and thoughtful user experiences.</p>
-              <div className="hero-buttons">
-                <a className="btn btn-dark" href="#projects">Explore projects <FiArrowUpRight /></a>
-                <a className="btn btn-light" href="#contact">Get in touch</a>
-              </div>
-              <div className="hero-socials">
-                <a href="https://github.com/Rathodsmita" target="_blank" rel="noreferrer"><FaGithub /> GitHub <FiArrowUpRight /></a>
-                <span className="social-separator" />
-                <span className="location"><FiMapPin /> Pune, Maharashtra</span>
-              </div>
-            </motion.div>
+  function handleContact(event) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const email = import.meta.env.VITE_CONTACT_EMAIL;
+    if (!email) {
+      setFormMessage('To activate this form, add your email as VITE_CONTACT_EMAIL in the frontend environment settings.');
+      return;
+    }
+    const subject = encodeURIComponent(data.get('subject'));
+    const body = encodeURIComponent('Name: ' + data.get('name') + '\nEmail: ' + data.get('email') + '\n\n' + data.get('message'));
+    window.location.href = 'mailto:' + email + '?subject=' + subject + '&body=' + body;
+    setFormMessage('Your email app is opening with your message.');
+  }
+
+  return <div className="portfolio">
+    <header className="site-header">
+      <a className="wordmark" href="#home" onClick={closeMenu}>smita<span>.</span></a>
+      <button className="mobile-toggle" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button>
+      <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
+        {navItems.map(item => <a key={item} href={'#' + item.toLowerCase()} onClick={closeMenu}>{item}</a>)}
+        <a className="nav-contact" href="#contact" onClick={closeMenu}>Let's talk <ArrowUpRight size={15}/></a>
+      </nav>
+    </header>
+
+    <main>
+      <section className="hero page-grid" id="home">
+        <div className="hero-copy">
+          <div className="availability"><span/> OPEN TO JAVA DEVELOPER OPPORTUNITIES</div>
+          <p className="hero-kicker">JAVA FULL STACK DEVELOPER <span>·</span> PUNE, INDIA</p>
+          <h1>Building useful<br/><em>digital</em> experiences.</h1>
+          <p className="hero-description">I'm Smita Rathod — a Computer Science graduate focused on Java backend development, thoughtful problem-solving and building reliable web applications.</p>
+          <div className="hero-buttons">
+            <a className="button button-dark" href="#projects">Explore my work <ArrowUpRight size={17}/></a>
+            <a className="text-link" href="#contact">Get in touch <ArrowRight size={16}/></a>
           </div>
-          <motion.div className="hero-visual" initial={{ opacity: 0, scale: .96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .8, delay: .15 }}>
-            <div className="visual-topline"><span>DEVELOPER / PORTFOLIO</span><span>2026</span></div>
-            <div className="monogram">S<span>R</span></div>
-            <div className="visual-caption"><span>JAVA · SPRING · REACT</span><b>Curious by nature.<br />Built with purpose.</b></div>
-            <div className="visual-index">PUNE, IN <span>●</span></div>
-          </motion.div>
-          <a className="scroll-link" href="#about">SCROLL TO DISCOVER <FiArrowDown /></a>
-        </section>
+          <div className="hero-bottomline"><span><MapPin size={14}/> Pune, Maharashtra</span><span className="line-grow"/><span>BE · Computer Science</span></div>
+        </div>
+        <div className="hero-art">
+          <div className="hero-art-top"><span>SELECTED DISCIPLINES</span><span>2026 — PRESENT</span></div>
+          <div className="monogram-wrap"><div className="monogram">S<span>R</span></div><div className="monogram-ring ring-a"/><div className="monogram-ring ring-b"/><div className="orbit-label label-java">JAVA / SPRING</div><div className="orbit-label label-data">DATA / APIs</div><div className="orbit-label label-web">WEB / UI</div></div>
+          <div className="hero-art-bottom"><span>CURIOUS BY NATURE.</span><span>BUILT WITH INTENTION.</span></div>
+          <div className="art-note"><Sparkles size={14}/> Always learning. Always building.</div>
+        </div>
+        <a className="scroll-note" href="#about"><ArrowDown size={14}/> SCROLL TO DISCOVER</a>
+      </section>
 
-        <section className="section wrap" id="about">
-          <div className="section-head"><span>01 / ABOUT</span><span className="head-rule" /></div>
-          <div className="about-layout">
-            <h2>Building a strong<br /><em>foundation in code.</em></h2>
-            <div className="about-body">
-              <p>I’m a Computer Science and Engineering graduate with a strong interest in Java development and full-stack application building. I enjoy understanding how systems work, solving practical problems and turning requirements into useful applications.</p>
-              <p>I have completed a six-month Software Developer Internship at Mokszen Technology. My project work has given me hands-on exposure to Java, Spring Boot, databases, REST APIs and frontend technologies.</p>
-              <div className="about-facts"><div><b>6 months</b><span>Internship completed</span></div><div><b>7.75</b><span>B.E. CGPA</span></div><div><b>2025</b><span>Graduation year</span></div></div>
-            </div>
-          </div>
-        </section>
+      <section className="intro-section page-grid" id="about">
+        <div className="section-rail"><span>01</span><span>ABOUT</span></div>
+        <div className="intro-content"><p className="eyebrow">A LITTLE ABOUT ME</p><h2>Good software starts with <em>clear thinking.</em></h2></div>
+        <div className="intro-copy"><p>I’m a Computer Science and Engineering graduate with a strong interest in backend development. I enjoy understanding how applications work behind the scenes — from designing REST APIs to connecting data and building features that solve practical problems.</p><p>I’ve completed a six-month Software Developer Internship at Mokszen Technology and have built projects across CRM, hospital administration and e-commerce domains.</p><div className="fact-row"><div><strong>6 months</strong><span>Internship completed</span></div><div><strong>7.75</strong><span>B.E. CGPA</span></div><div><strong>Java</strong><span>Core focus</span></div></div></div>
+      </section>
 
-        <section className="section section-tint" id="skills">
-          <div className="wrap">
-            <div className="section-head"><span>02 / TOOLKIT</span><span className="head-rule" /></div>
-            <div className="section-title-row"><h2>Skills & <em>technologies</em></h2><p>A growing toolkit for developing and delivering web applications.</p></div>
-            <div className="skills-grid">{skills.map(group => <article className="skill-group" key={group.title}><h3>{group.title}</h3><div className="skill-list">{group.items.map(([name, Icon]) => <span className="skill-pill" key={name}>{Icon && <Icon />} {name}</span>)}</div></article>)}</div>
-          </div>
-        </section>
+      <section className="skills-section" id="skills"><div className="page-grid section-inner">
+        <div className="section-rail"><span>02</span><span>TOOLKIT</span></div>
+        <div className="section-main"><div className="section-heading"><div><p className="eyebrow">TECHNICAL SKILLS</p><h2>Tools of the <em>trade.</em></h2></div><p className="section-aside">The technologies I use to design, build and improve software.</p></div>
+          <div className="skill-grid">{skills.map(({title,icon:Icon,items})=><article className="skill-card" key={title}><div className="skill-card-head"><Icon size={19}/><span>0{skills.findIndex(s=>s.title===title)+1}</span></div><h3>{title}</h3><div className="skill-list">{items.map(item=><span key={item}>{item}</span>)}</div></article>)}</div>
+        </div>
+      </div></section>
 
-        <section className="section wrap" id="projects">
-          <div className="section-head"><span>03 / SELECTED WORK</span><span className="head-rule" /></div>
-          <div className="section-title-row"><h2>Projects with <em>purpose.</em></h2><p>A selection of applications and websites I have worked on.</p></div>
-          <div className="project-grid">{projects.map(project => <motion.article className="project-card" key={project.no} variants={reveal} initial="hidden" whileInView="show" viewport={{ once: true, amount: .15 }}>
-            <div className={'project-art ' + project.tone}><span className="project-art-label">{project.kind}</span><div className="project-art-mark">{project.tone === 'crm' ? 'CRM' : project.tone === 'hospital' ? '+' : project.tone === 'shop' ? 'SHOP' : 'MENU'}<small>{project.no}</small></div><span className="art-bottom">SMITA RATHOD <i>↗</i></span></div>
-            <div className="project-content"><div className="project-meta"><span>{project.no} / PROJECT</span><span>CASE STUDY</span></div><h3>{project.name}</h3><p>{project.desc}</p><div className="project-stack">{project.stack}</div><div className="project-actions">{project.repo ? <a href={project.repo} target="_blank" rel="noreferrer"><FaGithub /> Source code <FiArrowUpRight /></a> : <span className="pending-link">{project.label}</span>}{project.demo ? <a href={project.demo} target="_blank" rel="noreferrer">Live demo <FiExternalLink /></a> : <span className="pending-link">Live demo not available</span>}</div></div>
-          </motion.article>)}</div>
-        </section>
+      <section className="projects-section page-grid" id="projects">
+        <div className="section-rail"><span>03</span><span>SELECTED WORK</span></div>
+        <div className="section-main"><div className="section-heading"><div><p className="eyebrow">PROJECTS</p><h2>Learning by <em>building.</em></h2></div><p className="section-aside">A selection of applications that reflect my hands-on development experience.</p></div>
+          <div className="project-grid">{projects.map(project=><article className="project-card" key={project.number}>
+            <ProjectVisual type={project.visual}/>
+            <div className="project-meta"><span>{project.category}</span><span>{project.number}</span></div>
+            <h3>{project.name}</h3><p className="project-description">{project.description}</p>
+            <div className="project-stack">{project.stack.map(tech=><span key={tech}>{tech}</span>)}</div>
+            <div className="project-actions">{project.repo ? <a href={project.repo} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={14}/></a> : <span className="link-pending">Repository link pending</span>}{project.demo ? <a href={project.demo} target="_blank" rel="noreferrer">Live demo <ExternalLink size={13}/></a> : <span className="link-pending">Demo link pending</span>}</div>
+          </article>)}</div>
+        </div>
+      </section>
 
-        <section className="section section-tint" id="experience">
-          <div className="wrap">
-            <div className="section-head"><span>04 / EXPERIENCE</span><span className="head-rule" /></div>
-            <div className="experience-row"><div className="experience-date">6 MONTHS<br /><span>COMPLETED</span></div><div className="experience-main"><p className="eyebrow">PROFESSIONAL EXPERIENCE</p><h2>Software Developer Intern</h2><h3>Mokszen Technology <span>· Pune</span></h3><p>Completed a six-month internship in software development, gaining practical exposure to development workflows and application-based project work.</p></div><div className="experience-mark">01</div></div>
-          </div>
-        </section>
+      <section className="experience-section" id="experience"><div className="page-grid section-inner">
+        <div className="section-rail"><span>04</span><span>EXPERIENCE</span></div>
+        <div className="section-main"><p className="eyebrow">PROFESSIONAL EXPERIENCE</p><div className="experience-row"><div className="experience-icon"><BriefcaseBusiness size={22}/></div><div className="experience-details"><h3>Software Developer Intern</h3><p className="experience-company">Mokszen Technology <span>·</span> Pune, India</p><p>Completed a six-month internship in a software development environment, gaining practical exposure to development workflows and application-based project work.</p></div><span className="experience-duration">6 MONTHS · COMPLETED</span></div></div>
+      </div></section>
 
-        <section className="section wrap" id="education">
-          <div className="section-head"><span>05 / EDUCATION</span><span className="head-rule" /></div>
-          <div className="education-card"><div><p className="eyebrow">BACHELOR'S DEGREE</p><h2>Bachelor of Engineering</h2><h3>Computer Science and Engineering</h3><p>Sant Gadge Baba Amravati University</p></div><div className="education-score"><b>7.75</b><span>CGPA</span></div></div>
-        </section>
+      <section className="education-section page-grid" id="education">
+        <div className="section-rail"><span>05</span><span>EDUCATION</span></div>
+        <div className="section-main"><p className="eyebrow">ACADEMIC BACKGROUND</p><div className="education-card"><div className="education-icon"><GraduationCap size={25}/></div><div><h3>Bachelor of Engineering</h3><p>Computer Science and Engineering</p><span>Sant Gadge Baba Amravati University</span></div><div className="education-score"><strong>7.75</strong><span>CGPA</span></div></div></div>
+      </section>
 
-        <section className="resume-band">
-          <div className="wrap resume-inner"><div><p className="eyebrow">TAKE THE NEXT STEP</p><h2>Want the details?<br /><em>Here's my resume.</em></h2><p className="resume-note">Add your latest PDF as <code>public/resume.pdf</code> to activate the download.</p></div><a className="btn btn-cream disabled-btn" href="#contact" aria-label="Resume PDF not uploaded yet"><FiDownload /> Resume PDF <span>PDF</span></a></div>
-        </section>
-
-        <section className="section wrap" id="contact">
-          <div className="section-head"><span>06 / CONTACT</span><span className="head-rule" /></div>
-          <div className="contact-layout"><div><p className="eyebrow">HAVE AN OPPORTUNITY?</p><h2>Let's start a<br /><em>conversation.</em></h2><p className="contact-intro">I'm interested in Java Developer and Software Engineer opportunities. Feel free to connect through GitHub or share your professional contact details with me.</p><a className="contact-github" href="https://github.com/Rathodsmita" target="_blank" rel="noreferrer"><FaGithub /> Visit my GitHub <FiArrowUpRight /></a></div><div className="contact-details"><div><span>LOCATION</span><b><FiMapPin /> Pune, Maharashtra, India</b></div><div><span>GITHUB</span><a href="https://github.com/Rathodsmita" target="_blank" rel="noreferrer"><FaGithub /> github.com/Rathodsmita <FiArrowUpRight /></a></div><div><span>EMAIL</span><b className="muted-value">Email address to be added</b></div><div><span>LINKEDIN</span><b className="muted-value">Profile link to be added</b></div></div></div>
-        </section>
-      </main>
-      <footer className="footer"><div className="wrap footer-inner"><a className="wordmark" href="#home">smita<span>.</span></a><p>Designed & developed by Smita Rathod</p><a href="#home">BACK TO TOP ↑</a></div></footer>
-    </div>
-  );
+      <section className="contact-section" id="contact"><div className="contact-inner page-grid">
+        <div className="section-rail"><span>06</span><span>CONTACT</span></div>
+        <div className="contact-main"><p className="eyebrow">HAVE AN OPPORTUNITY?</p><h2>Let's make<br/><em>good things happen.</em></h2><p className="contact-intro">I'm open to Java Developer and Software Engineer opportunities. If you think I could be a fit for your team, I'd be happy to connect.</p>
+          <div className="contact-layout"><form className="contact-form" onSubmit={handleContact}><div className="form-row"><label>Your name<input name="name" required placeholder="Name"/></label><label>Your email<input name="email" type="email" required placeholder="you@example.com"/></label></div><label>Subject<input name="subject" required placeholder="What would you like to discuss?"/></label><label>Message<textarea name="message" rows="4" required placeholder="Write your message..."/></label><button className="button button-dark" type="submit">Prepare message <ArrowUpRight size={16}/></button>{formMessage && <p className="form-message" role="status">{formMessage}</p>}</form>
+          <aside className="contact-aside"><a href="https://github.com/Rathodsmita" target="_blank" rel="noreferrer"><Github size={18}/> GitHub <ArrowUpRight size={14}/></a><div className="contact-placeholder"><Linkedin size={18}/> LinkedIn URL to be added</div><div className="contact-placeholder"><Mail size={18}/> Email address to be added</div><p><MapPin size={15}/> Pune, Maharashtra, India</p></aside></div>
+        </div>
+      </div></section>
+    </main>
+    <footer className="site-footer"><a className="wordmark" href="#home">smita<span>.</span></a><span>Designed & developed with care.</span><a href="#home">BACK TO TOP ↑</a></footer>
+  </div>;
 }
 export default App;
