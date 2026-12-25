@@ -89,7 +89,7 @@ function App() {
           <div className="availability"><span/> OPEN TO JAVA DEVELOPER OPPORTUNITIES</div>
           <p className="hero-kicker">JAVA BACKEND DEVELOPER <span>·</span> PUNE, INDIA</p>
           <h1>Building useful<br/><em>digital</em> experiences.</h1>
-          <p className="hero-description">I'm Smita Rathod — a Java Backend Developer with 2 years of experience building scalable services and microservices using Java, Spring Boot and REST APIs.</p>
+          <p className="hero-description">I'm Smita Rathod — a Java Full Stack Developer focused on building reliable applications with Java, Spring Boot, REST APIs and modern web technologies.</p>
           <div className="hero-buttons">
             <a className="button button-dark" href="#projects">Explore my work <ArrowUpRight size={17}/></a>
             <a className="text-link" href="#contact">Get in touch <ArrowRight size={16}/></a>
@@ -97,8 +97,16 @@ function App() {
           <div className="hero-bottomline"><span><MapPin size={14}/> Pune, Maharashtra</span><span className="line-grow"/><span>BE · Computer Science</span></div>
         </motion.div>
         <motion.div className="hero-art" initial={reduceMotion ? false : { opacity: 0, scale: 0.94, y: 18 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}>
-          <div className="hero-art-top"><span>SELECTED DISCIPLINES</span><span>2026 — PRESENT</span></div>
-          <div className="monogram-wrap"><div className="monogram">S<span>R</span></div><div className="monogram-ring ring-a"/><div className="monogram-ring ring-b"/><div className="orbit-label label-java">JAVA / SPRING</div><div className="orbit-label label-data">DATA / APIs</div><div className="orbit-label label-web">WEB / UI</div></div>
+          <div className="hero-art-top"><span>DEVELOPER PROFILE</span><span>JAVA · FULL STACK</span></div>
+          <div className="profile-stage">
+            <div className="profile-orbit orbit-one"/><div className="profile-orbit orbit-two"/>
+            <div className="profile-card">
+              <div className="profile-card-top"><span className="profile-dot"/><span>smita@developer:~</span><span className="profile-live">AVAILABLE</span></div>
+              <div className="profile-code"><p><i>01</i> <b>const</b> developer = {'{'}</p><p><i>02</i> &nbsp; name: <em>'Smita Rathod'</em>,</p><p><i>03</i> &nbsp; role: <em>'Java Developer'</em>,</p><p><i>04</i> &nbsp; stack: [</p><p><i>05</i> &nbsp;&nbsp; <em>'Java'</em>, <em>'Spring Boot'</em>,</p><p><i>06</i> &nbsp;&nbsp; <em>'MySQL'</em>, <em>'React'</em></p><p><i>07</i> &nbsp; ],</p><p><i>08</i> &nbsp; mindset: <em>'Always learning'</em></p><p><i>09</i> {'}'};</p></div>
+              <div className="profile-card-foot"><span><b/> Building with purpose</span><span>INDIA / IN</span></div>
+            </div>
+            <div className="floating-chip chip-java"><Code2 size={15}/> JAVA / SPRING</div><div className="floating-chip chip-api"><Database size={15}/> REST APIs</div>
+          </div>
           <div className="hero-art-bottom"><span>CURIOUS BY NATURE.</span><span>BUILT WITH INTENTION.</span></div>
           <div className="art-note"><Sparkles size={14}/> Always learning. Always building.</div>
         </motion.div>
@@ -108,7 +116,7 @@ function App() {
       <section className="intro-section page-grid" id="about">
         <div className="section-rail"><span>01</span><span>ABOUT</span></div>
         <div className="intro-content reveal"><p className="eyebrow">A LITTLE ABOUT ME</p><h2>Good software starts with <em>clear thinking.</em></h2></div>
-        <div className="intro-copy reveal"><p>I’m a Computer Science and Engineering graduate with a strong interest in backend development. I enjoy understanding how applications work behind the scenes — from designing REST APIs to connecting data and building features that solve practical problems.</p><p>I have 2 years of experience as a Java Backend Developer at Altimetrik, working on banking and insurance platforms with microservices, messaging, caching, cloud deployment and CI/CD.</p><div className="fact-row"><div><strong>2 years</strong><span>Backend development</span></div><div><strong>7.75</strong><span>B.E. CGPA</span></div><div><strong>AWS</strong><span>Cloud platform</span></div></div></div>
+        <div className="intro-copy reveal"><p>I’m a Computer Science and Engineering graduate with a strong interest in backend development. I enjoy understanding how applications work behind the scenes — from designing REST APIs to connecting data and building features that solve practical problems.</p><p>I completed a six-month Software Developer internship at Mokszen Technology, where I strengthened my practical development skills and worked with Java-based application development.</p><div className="fact-row"><div><strong>6 months</strong><span>Software Developer internship</span></div><div><strong>7.75</strong><span>B.E. CGPA</span></div><div><strong>AWS</strong><span>Cloud platform</span></div></div></div>
       </section>
 
       <section className="skills-section" id="skills"><div className="page-grid section-inner">
@@ -133,7 +141,7 @@ function App() {
 
       <section className="experience-section" id="experience"><div className="page-grid section-inner">
         <div className="section-rail"><span>04</span><span>EXPERIENCE</span></div>
-        <div className="section-main"><p className="eyebrow">PROFESSIONAL EXPERIENCE</p><div className="experience-row reveal"><div className="experience-icon"><BriefcaseBusiness size={22}/></div><div className="experience-details"><h3>Java Backend Developer</h3><p className="experience-company">Altimetrik <span>·</span> Pune, India</p><p>Design and build scalable Java and Spring Boot microservices for the FinTrust Banking System, supporting customer onboarding/KYC, accounts, payments, fund transfers, transactions, statements, notifications and reporting.</p><ul><li>Use Apache Kafka for event-driven communication and Redis caching to reduce database load.</li><li>Implement JWT authentication and authorization with Spring Security; manage schema changes using Flyway.</li><li>Optimize SQL and backend logic, improving average API response time by 20% and report generation from 12s to 5s.</li><li>Containerize services with Docker and deploy to AWS through CI/CD; collaborate in Agile teams and resolve production issues.</li></ul><p><strong>Additional project:</strong> Health Insurance Policy and Claims Management System — customer management, policy administration, configurable premium calculation and secure claims processing.</p></div><span className="experience-duration">JUN 2025 — PRESENT<br/>2 YEARS’ EXPERIENCE</span></div></div>
+        <div className="section-main"><p className="eyebrow">PROFESSIONAL EXPERIENCE</p><div className="experience-row reveal"><div className="experience-icon"><BriefcaseBusiness size={22}/></div><div className="experience-details"><h3>Software Developer Intern</h3><p className="experience-company">Mokszen Technology <span>·</span> Pune, India</p><p>Completed a six-month software development internship, gaining practical experience in application development and working with Java-based technologies.</p><ul><li>Worked with Java, Spring Boot and SQL while developing and understanding application features.</li><li>Practised building and integrating REST APIs and connecting application layers.</li><li>Used development tools to test, debug and improve application functionality.</li></ul></div><span className="experience-duration">JAN 2025 — JUN 2025<br/>6 MONTHS · INTERNSHIP</span></div></div>
       </div></section>
 
       <section className="education-section page-grid" id="education">
@@ -148,7 +156,7 @@ function App() {
 
       <section className="contact-section" id="contact"><div className="contact-inner page-grid">
         <div className="section-rail"><span>06</span><span>CONTACT</span></div>
-        <div className="contact-main reveal"><p className="eyebrow">HAVE AN OPPORTUNITY?</p><h2>Let's make<br/><em>good things happen.</em></h2><p className="contact-intro">I'm a Java Backend Developer with 2 years of experience, open to opportunities in Pune and beyond. If you think I could be a fit for your team, I'd be happy to connect.</p>
+        <div className="contact-main reveal"><p className="eyebrow">HAVE AN OPPORTUNITY?</p><h2>Let's make<br/><em>good things happen.</em></h2><p className="contact-intro">I'm a Java Full Stack Developer open to software development opportunities in Pune and beyond. If you think I could be a fit for your team, I'd be happy to connect.</p>
           <div className="contact-layout"><form className="contact-form" onSubmit={handleContact}><div className="form-row"><label>Your name<input name="name" required placeholder="Name"/></label><label>Your email<input name="email" type="email" required placeholder="you@example.com"/></label></div><label>Subject<input name="subject" required placeholder="What would you like to discuss?"/></label><label>Message<textarea name="message" rows="4" required placeholder="Write your message..."/></label><button className="button button-dark" type="submit">Prepare message <ArrowUpRight size={16}/></button>{formMessage && <p className="form-message" role="status">{formMessage}</p>}</form>
           <aside className="contact-aside"><a href="https://github.com/Rathodsmita" target="_blank" rel="noreferrer"><Github size={18}/> GitHub <ArrowUpRight size={14}/></a><a href="https://www.linkedin.com/in/smita-rathod/" target="_blank" rel="noreferrer"><Linkedin size={18}/> LinkedIn <ArrowUpRight size={14}/></a><a href="mailto:rathodsmita330@gmail.com"><Mail size={18}/> rathodsmita330@gmail.com <ArrowUpRight size={14}/></a><a href="tel:+918265081423"><span className="phone-mark">↗</span> +91 82650 81423</a><p><MapPin size={15}/> Pune, Maharashtra, India</p></aside></div>
         </div>
