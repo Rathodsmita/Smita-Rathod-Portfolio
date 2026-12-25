@@ -145,7 +145,7 @@ function App() {
             <div className="education-card reveal"><div className="education-icon"><GraduationCap size={25}/></div><div><h3>Bachelor of Engineering</h3><p>Computer Science and Engineering</p><span>Prof. Ram Meghe Institute of Technology and Research · SGBAU · 2022–2025</span></div><div className="education-score"><strong>7.75</strong><span>CGPA</span></div></div>
             <div className="education-card reveal"><div className="education-icon"><GraduationCap size={25}/></div><div><h3>Diploma in Information Technology</h3><p>Government Polytechnic, Amravati · 2019–2022</p><span>Percentage: 82.16%</span></div><div className="education-score"><strong>82.16</strong><span>PERCENT</span></div></div>
           </div>
-          <div className="certifications reveal"><p className="eyebrow">CERTIFICATIONS</p><div><span>Programming Using Java <small>· Infosys Springboard</small></span><span>Java Development Training <small>· VibrantMinds Technologies</small></span></div></div>
+          <div className="certifications reveal"><p className="eyebrow">CERTIFICATIONS &amp; VIRTUAL INTERNSHIP</p><div><span>Oracle Java Foundations <small>· Oracle</small></span><span>Cloud Virtual Internship · 10 Weeks <small>· AICTE &amp; EduSkills · AWS Academy curriculum · Jul–Sep 2024</small></span></div></div>
         </div>
       </section>
 
