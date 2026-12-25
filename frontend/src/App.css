@@ -36,3 +36,51 @@
 .project-card .project-meta span{font:9px var(--mono);letter-spacing:1px;color:var(--cyan)}
 @media(max-width:650px){.project-marquee{margin:0 0 26px;padding:12px 0}.project-marquee-track{gap:19px;animation-duration:24s}.project-visual{height:225px}}
 @media(prefers-reduced-motion:reduce){.project-marquee-track{animation:none}.project-visual>img{transition:none}}
+
+/* Full-width section layouts: remove the old left rail and its empty gutter */
+.intro-section,.projects-section,.education-section{grid-template-columns:minmax(0,1fr);gap:0}
+.section-inner,.contact-inner{grid-template-columns:minmax(0,1fr);gap:0}
+.section-main,.intro-content,.contact-main{width:100%;min-width:0}
+.intro-copy{grid-column:1}
+.section-rail{display:none!important}
+.intro-section{padding-top:110px;padding-bottom:110px}
+.projects-section{padding-top:110px;padding-bottom:120px}
+.education-section{padding-top:105px;padding-bottom:115px}
+.section-inner{padding-top:100px;padding-bottom:100px}
+.contact-inner{padding-top:110px;padding-bottom:120px}
+.section-heading{align-items:end}
+.section-aside{max-width:320px}
+/* Varied scroll entrances: directional slides, zoom and stagger */
+.reveal-slide-left{transform:translate3d(-42px,0,0)}
+.reveal-slide-right{transform:translate3d(42px,0,0)}
+.reveal-zoom{transform:scale(.94);opacity:0}
+.reveal-slide-left.is-visible,.reveal-slide-right.is-visible{transform:translate3d(0,0,0)}
+.reveal-zoom.is-visible{transform:scale(1);opacity:1}
+.skill-card.reveal.is-visible{animation:skill-pop .72s cubic-bezier(.22,1,.36,1) both}
+.skill-card.reveal.is-visible:nth-child(2){animation-delay:.12s}
+.skill-card.reveal.is-visible:nth-child(3){animation-delay:.24s}
+.project-card.reveal.is-visible{animation:project-rise .85s cubic-bezier(.22,1,.36,1) both}
+.project-card.reveal.is-visible:nth-child(2n){animation-delay:.12s}
+.project-card.reveal.is-visible:nth-child(3n){animation-delay:.2s}
+.experience-row{position:relative;padding-left:5px}
+.experience-row:before{content:"";position:absolute;left:25px;top:72px;bottom:-26px;width:1px;background:linear-gradient(180deg,var(--cyan),rgba(167,139,250,.08))}
+.experience-row:last-child:before{display:none}
+.experience-icon{position:relative;z-index:1;box-shadow:0 0 0 7px rgba(103,232,249,.045)}
+.certifications>div>span{transition:transform .3s,border-color .3s,background .3s}
+.certifications>div>span:hover{transform:translateY(-4px);border-color:rgba(103,232,249,.55);background:rgba(103,232,249,.06)}
+.education-card{transition:transform .35s,border-color .35s}
+.education-card:hover{transform:translateX(7px)}
+.button-dark{position:relative;overflow:hidden}
+.button-dark:after{content:"";position:absolute;top:-60%;left:-70%;width:45%;height:220%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.24),transparent);transition:left .65s}
+.button-dark:hover:after{left:140%}
+.hero-art{perspective:1000px}
+.profile-card{animation:card-float 6s ease-in-out infinite}
+.floating-chip{animation:chip-drift 5s ease-in-out infinite}
+.chip-api{animation-delay:-2.3s}
+@keyframes skill-pop{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes project-rise{from{opacity:0;transform:translateY(36px) rotateX(3deg)}to{opacity:1;transform:translateY(0) rotateX(0)}}
+@keyframes card-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(-.5deg)}}
+@keyframes chip-drift{0%,100%{translate:0 0}50%{translate:0 -11px}}
+@media(max-width:900px){.intro-section,.projects-section,.education-section,.section-inner,.contact-inner{grid-template-columns:minmax(0,1fr);gap:0}.section-inner{padding:78px 0}.contact-inner{padding:85px 0}}
+@media(max-width:650px){.intro-section,.projects-section,.education-section{padding:70px 0}.section-inner{padding:68px 0}.contact-inner{padding:72px 0}.reveal-slide-left{transform:translate3d(-18px,0,0)}.reveal-slide-right{transform:translate3d(18px,0,0)}.experience-row:before{left:20px}.profile-card{animation:none}.education-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.skill-card.reveal.is-visible,.project-card.reveal.is-visible,.profile-card,.floating-chip{animation:none!important}.button-dark:after{display:none}}
